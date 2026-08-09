@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.claude/
+generate_pdf.py
+*.pdf
+.env

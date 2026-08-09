@@ -1,0 +1,115 @@
+﻿/* ─── Reset & base ─────────────────────────────────────────────────────── */
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #F8F7F4;
+}
+
+* { box-sizing: border-box; }
+
+/* ─── Typography utilities ──────────────────────────────────────────────── */
+.tabular-nums   { font-variant-numeric: tabular-nums; }
+.display-font   { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 6px; height: 6px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   { background: #D4CFC6; border-radius: 99px; border: 2px solid #F8F7F4; }
+::-webkit-scrollbar-thumb:hover { background: #B8B2A8; }
+
+/* ─── Form helpers ──────────────────────────────────────────────────────── */
+input, select, textarea {
+  font-family: inherit;
+}
+input::placeholder,
+textarea::placeholder { color: #A0AAB8; }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+/* ─── Focus ring (accessibility) ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #16A34A;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+.live-pulse-dot {
+  width: 6px; height: 6px; border-radius: 99px;
+  background: #16A34A; display: inline-block;
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%       { opacity: 0.3; transform: scale(0.75); }
+}
+
+.bar-grow {
+  animation: barGrow 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes barGrow { from { width: 0 !important; } }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Sidebar / mobile ──────────────────────────────────────────────────── */
+.sidebar-backdrop {
+  display: none;
+  position: fixed; inset: 0; z-index: 39;
+  background: rgba(10, 22, 40, 0.45);
+  backdrop-filter: blur(2px);
+}
+.app-sidebar { transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1); }
+.hamburger-btn { display: none !important; }
+
+@media (max-width: 1000px) {
+  .hamburger-btn { display: grid !important; }
+  .app-sidebar {
+    position: fixed !important;
+    top: 0; left: 0; bottom: 0; z-index: 40;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 32px rgba(10,22,40,0.18);
+  }
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop { display: block; }
+}
+
+/* ─── Top-bar responsive ────────────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .top-bar { padding: 16px 20px 14px !important; }
+  .page-scroll-area { padding: 24px 20px 48px !important; }
+}
+
+/* ─── Reduced motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Landing page responsive ───────────────────────────────────────────── */
+@media (max-width: 920px) {
+  .landing-nav-links, .landing-nav-actions { display: none !important; }
+  .landing-hamburger { display: block !important; }
+  .landing-hero-grid { grid-template-columns: 1fr !important; }
+  .landing-3-col     { grid-template-columns: 1fr !important; }
+  .landing-4-col     { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 540px) {
+  .landing-4-col { grid-template-columns: 1fr !important; }
+}
